@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cancun bachelor trip: cast your vote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3FAFA;
+  --surface:#FFFFFF;
+  --ink:#06323D;
+  --muted:#4A6B73;
+  --line:#CFE5E6;
+  --lagoon:#0A8A8C;
+  --lagoon-soft:#DDF3F2;
+  --band:#FFC93C;
+  --band-ink:#3A2A00;
+  --bar:#0A8A8C;
+  --ok:#0B7A4B;
+  --err:#B3261E;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#041B21; --surface:#082A33; --ink:#E4F4F4; --muted:#9BBEC3; --line:#16424C;
+    --lagoon:#3FD0CC; --lagoon-soft:#0C3B42; --band:#FFC93C; --band-ink:#2B1F00; --bar:#3FD0CC;
+    --ok:#5ED6A0; --err:#FF8A80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#041B21; --surface:#082A33; --ink:#E4F4F4; --muted:#9BBEC3; --line:#16424C;
+  --lagoon:#3FD0CC; --lagoon-soft:#0C3B42; --band:#FFC93C; --band-ink:#2B1F00; --bar:#3FD0CC;
+  --ok:#5ED6A0; --err:#FF8A80; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;line-height:1.55}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.25rem 4rem}
+
+/* The wristband: the one bold element */
+.band{
+  margin:1.5rem -0.5rem 0;
+  background:var(--band);color:var(--band-ink);
+  border-radius:999px;
+  padding:1.1rem 1.6rem 1.1rem 1.6rem;
+  display:flex;align-items:center;gap:1rem;
+  position:relative;overflow:hidden;
+  transform:rotate(-1.2deg);
+  box-shadow:0 2px 0 rgba(0,0,0,.08) inset;
+}
+.band::after{ /* the snap */
+  content:"";flex:0 0 auto;width:1.1rem;height:1.1rem;border-radius:50%;
+  background:var(--band-ink);opacity:.85;margin-left:auto;
+  box-shadow:1.6rem 0 0 -0.2rem rgba(0,0,0,.25);
+}
+.band .stamp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.35rem,4.6vw,2rem);letter-spacing:-0.01em;white-space:nowrap}
+.band .sub{font-weight:600;font-size:.95rem;opacity:.85}
+.band-text{display:flex;flex-direction:column;min-width:0}
+@media (prefers-reduced-motion:no-preference){
+  .band{animation:snap .5s cubic-bezier(.2,.9,.3,1.3) both}
+  @keyframes snap{from{transform:rotate(-1.2deg) scaleX(.6);opacity:0}to{transform:rotate(-1.2deg) scaleX(1);opacity:1}}
+}
+.intro{margin:2rem 0 0;max-width:60ch;color:var(--muted)}
+.intro strong{color:var(--ink)}
+
+.tabs{display:flex;gap:.5rem;margin:2rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 1rem "Instrument Sans",sans-serif;padding:.6rem .25rem;margin-right:1rem;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--lagoon)}
+.tab:focus-visible{outline:2px solid var(--lagoon);outline-offset:3px;border-radius:4px}
+.count-pill{display:inline-block;min-width:1.5em;margin-left:.35rem;padding:0 .45em;border-radius:999px;background:var(--lagoon-soft);color:var(--ink);font-size:.8rem;text-align:center}
+
+.q{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.q h2{font-size:1.25rem;font-weight:700}
+.q .hint{color:var(--muted);font-size:.92rem;margin:.3rem 0 .9rem}
+.opts{display:grid;gap:.55rem}
+.opt{position:relative;display:flex;gap:.8rem;align-items:flex-start;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.opt:hover{border-color:var(--lagoon)}
+.opt input{margin:.25rem 0 0;accent-color:var(--lagoon);width:1.1rem;height:1.1rem;flex:0 0 auto}
+.opt:has(input:checked){border-color:var(--lagoon);background:var(--lagoon-soft)}
+.opt:has(input:focus-visible){outline:2px solid var(--lagoon);outline-offset:2px}
+.opt .t{font-weight:600}
+.opt .d{display:block;color:var(--muted);font-size:.88rem}
+.tag{display:inline-block;margin-left:.4rem;padding:.05rem .5rem;border-radius:999px;background:var(--band);color:var(--band-ink);font-size:.75rem;font-weight:600;vertical-align:1px}
+.field{width:100%;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+.field:focus{outline:2px solid var(--lagoon);outline-offset:1px;border-color:var(--lagoon)}
+textarea.field{min-height:6rem;resize:vertical}
+
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.5rem}
+.btn{appearance:none;border:0;border-radius:999px;padding:.85rem 1.6rem;font:700 1rem "Bricolage Grotesque",sans-serif;cursor:pointer;background:var(--lagoon);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#03262C}}
+:root[data-theme="dark"] .btn{color:#03262C}
+.btn.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.status{font-size:.92rem;color:var(--muted)}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err)}
+
+.note{margin:1rem 0 0;padding:.9rem 1rem;border-radius:12px;background:var(--lagoon-soft);font-size:.92rem}
+.copybox{margin-top:.8rem;width:100%;min-height:9rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+
+/* Results */
+.res-block{padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.res-block h3{font-size:1.1rem;font-weight:700;margin-bottom:.8rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;margin-bottom:.75rem}
+.row .lbl{font-weight:600;font-size:.95rem}
+.row .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.track{grid-column:1 / -1;height:.6rem;border-radius:999px;background:var(--lagoon-soft);overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:999px;transition:width .4s ease}
+.row .who{grid-column:1 / -1;color:var(--muted);font-size:.85rem}
+.row.lead .lbl::after{content:"leading";margin-left:.5rem;padding:.05rem .5rem;border-radius:999px;background:var(--band);color:var(--band-ink);font-size:.72rem;font-weight:600;vertical-align:1px}
+.people{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.35rem .8rem;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-size:.9rem}
+.chip.me{border-color:var(--lagoon)}
+.notes-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.notes-list li{padding:.8rem 1rem;border-radius:12px;background:var(--surface);border:1.5px solid var(--line)}
+.notes-list .by{display:block;font-weight:600;font-size:.88rem;margin-bottom:.2rem}
+.empty{color:var(--muted)}
+[hidden]{display:none!important}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+</style>
+<style>
+.send{margin-top:1.5rem;padding:1.2rem;border-radius:16px;background:var(--lagoon-soft)}
+.send h2{font-size:1.2rem;margin-bottom:.4rem}
+.send p{margin:.2rem 0 .9rem;color:var(--muted);font-size:.92rem}
+.btn.wa{background:#1FA855;color:#fff}
+.preview{margin-top:1rem}
+.preview summary{cursor:pointer;font-weight:600}
+.copybox{margin-top:.6rem;width:100%;min-height:10rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="band" role="img" aria-label="Cancun bachelor trip wristband, December 2026">
+    <div class="band-text">
+      <span class="stamp">Cancun bachelor trip</span>
+      <span class="sub">All-inclusive, December 15–21, 2026</span>
+    </div>
+  </div>
+
+  <p class="intro">Four guys, one bachelor party, 3–4 nights. <strong>Pick your dates, resort, budget and must-dos</strong> so we can book before holiday prices climb. When you’re done, tap <strong>Send in WhatsApp</strong> to share your picks with the group.</p>
+  <p class="note"><strong>Every price on this page is per person, in Canadian dollars.</strong> Each guy books and pays his own share.</p>
+
+  <section>
+    <form id="form" novalidate>
+      <div class="q">
+        <h2><label for="name">Your name</label></h2>
+        <p class="hint">So the group knows who voted for what.</p>
+        <input class="field" id="name" name="name" maxlength="40" autocomplete="given-name" placeholder="First name or nickname">
+      </div>
+
+      <div class="q">
+        <h2>Which dates work for you?</h2>
+        <p class="hint">Tick every option you could do.</p>
+        <div class="opts" data-group="dates"></div>
+      </div>
+
+      <div class="q">
+        <h2>Which resort?</h2>
+        <p class="hint">All adults-only and all-inclusive. Price shown is what each person pays for the resort for 4 nights, sharing 2 to a room. All-inclusive means food and drinks are covered.</p>
+        <div class="opts" data-group="resort"></div>
+      </div>
+
+      <div class="q">
+        <h2>How should we room?</h2>
+        <p class="hint">All-inclusive resorts charge per person, so 4 in one room saves less than at a regular hotel. Royalton CHIC suites take up to 4 (2 queen beds plus a sofa bed).</p>
+        <div class="opts" data-group="rooms"></div>
+      </div>
+
+      <div class="q">
+        <h2>What’s your budget per person?</h2>
+        <p class="hint">Flights from Canada (about C$500–700) plus the all-inclusive resort, for 4 nights. Activities and nights out are separate and not included.</p>
+        <div class="opts" data-group="budget"></div>
+      </div>
+
+      <div class="q">
+        <h2>Must-dos</h2>
+        <p class="hint">Pick everything you’d want on the plan.</p>
+        <div class="opts" data-group="activities"></div>
+      </div>
+
+      <div class="q">
+        <h2><label for="city">Where are you flying from?</label></h2>
+        <p class="hint">City or airport code, so we can check flights.</p>
+        <input class="field" id="city" name="city" maxlength="40" placeholder="e.g. Chicago or ORD">
+      </div>
+
+      <div class="q">
+        <h2><label for="notes">Anything else?</label></h2>
+        <p class="hint">Ideas, dealbreakers, room-sharing preferences.</p>
+        <textarea class="field" id="notes" name="notes" maxlength="600"></textarea>
+      </div>
+
+      <div class="send">
+        <h2>Send your answers</h2>
+        <p>Opens WhatsApp with your answers typed out. Pick the group chat and hit send.</p>
+        <div class="actions" style="margin-top:0">
+          <button class="btn wa" type="submit" id="wa">Send in WhatsApp</button>
+          <button class="btn secondary" type="button" id="copy">Copy my answers</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite" style="margin-top:.7rem"></p>
+        <details class="preview">
+          <summary>Preview the message</summary>
+          <textarea class="field copybox" id="copybox" readonly aria-label="Your answers as text"></textarea>
+        </details>
+      </div>
+    </form>
+  </section>
+
+  <footer>All prices are per person, in Canadian dollars: flights (about C$500–700) plus resort for 4 nights. Activities are separate. Planning estimates, not quotes.</footer>
+</div>
+
+<script>
+(function(){
+  const OPTIONS = {
+    dates: { multi:true, items:[
+      {id:"thu17-mon21", t:"Thu, Dec 17 – Mon, Dec 21", d:"4 nights, includes the weekend", tag:"Recommended"},
+      {id:"wed16-sun20", t:"Wed, Dec 16 – Sun, Dec 20", d:"4 nights"},
+      {id:"fri18-mon21", t:"Fri, Dec 18 – Mon, Dec 21", d:"3 nights, weekend only"},
+      {id:"tue15-fri18", t:"Tue, Dec 15 – Fri, Dec 18", d:"3 nights, midweek and usually cheaper"}
+    ]},
+    resort: { multi:false, items:[
+      {id:"chic", t:"Royalton CHIC Cancun", d:"Party resort with rooftop pool parties. Walk to Coco Bongo. About C$1,100–1,370 per person.", tag:"Top pick"},
+      {id:"temptation", t:"Temptation Cancun (again)", d:"The one we already loved. Hotel Zone."},
+      {id:"breathless-rc", t:"Breathless Riviera Cancun", d:"Big party resort with 24-hour DJs. About 30 min from the clubs."},
+      {id:"any", t:"No preference", d:"Book whatever’s the best deal."}
+    ]},
+    rooms: { multi:false, items:[
+      {id:"two", t:"2 rooms, 2 guys each", d:"A real bed each. Resort about C$1,100–1,370 per person."},
+      {id:"one", t:"1 room for all 4", d:"Someone gets the sofa bed. Estimated C$150–250 less per person.", tag:"Cheapest"},
+      {id:"either", t:"Either is fine", d:"Go with whatever the group picks."}
+    ]},
+    budget: { multi:false, items:[
+      {id:"standard", t:"Standard room: about C$1,600–2,070 per person", d:"Flights + resort, standard junior suite, 2 per room"},
+      {id:"between", t:"Somewhere in between", d:"Depends on the deal"},
+      {id:"big", t:"Upgraded room: about C$2,150–2,890 per person", d:"Flights + resort, Diamond Club or oceanfront suite, 2 per room"}
+    ]},
+    activities: { multi:true, items:[
+      {id:"catamaran", t:"Isla Mujeres open-bar catamaran", d:"Snorkel, beach club, drinks on board"},
+      {id:"bottles", t:"Bottle service night", d:"The City or Mandala, table split four ways"},
+      {id:"atv", t:"Jungle ATV + cenote swim", d:"Half-day adventure"},
+      {id:"fishing", t:"Deep-sea fishing charter", d:"Private boat for the group"},
+      {id:"spa", t:"Spa and recovery day", d:"Massages, beach, nothing else"},
+      {id:"steak", t:"Farewell steak dinner", d:"One nice dinner off the resort"}
+    ]}
+  };
+  const GROUP_TITLES = {dates:"Dates that work", resort:"Resort", rooms:"Room setup", budget:"Budget per person", activities:"Must-dos"};
+  const $ = (id) => document.getElementById(id);
+  const form = $("form");
+  for (const [group, cfg] of Object.entries(OPTIONS)){
+    const box = document.querySelector(`.opts[data-group="${group}"]`);
+    for (const it of cfg.items){
+      const lab = document.createElement("label"); lab.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = cfg.multi ? "checkbox" : "radio"; inp.name = group; inp.value = it.id;
+      const txt = document.createElement("span");
+      const t = document.createElement("span"); t.className = "t"; t.textContent = it.t; txt.appendChild(t);
+      if (it.tag){ const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = it.tag; txt.appendChild(tg); }
+      if (it.d){ const d = document.createElement("span"); d.className = "d"; d.textContent = it.d; txt.appendChild(d); }
+      lab.append(inp, txt); box.appendChild(lab);
+    }
+  }
+  const labelOf = (g, id) => (OPTIONS[g].items.find(i => i.id === id) || {}).t || id;
+  function readForm(){
+    const out = {name: $("name").value.trim(), city: $("city").value.trim(), notes: $("notes").value.trim()};
+    for (const [g, cfg] of Object.entries(OPTIONS)){
+      const vals = [...form.querySelectorAll(`input[name="${g}"]:checked`)].map(i => i.value);
+      out[g] = cfg.multi ? vals : (vals[0] || "");
+    }
+    return out;
+  }
+  function asText(d){
+    const lines = ["🏝️ Cancun bachelor trip – " + (d.name || "my") + " answers", ""];
+    for (const g of Object.keys(OPTIONS)){
+      const v = OPTIONS[g].multi ? d[g].map(x => labelOf(g,x)).join("; ") : (d[g] ? labelOf(g,d[g]) : "");
+      lines.push("*" + GROUP_TITLES[g] + ":* " + (v || "—"));
+    }
+    lines.push("*Flying from:* " + (d.city || "—"));
+    if (d.notes) lines.push("*Notes:* " + d.notes);
+    return lines.join("\n");
+  }
+  const status = $("status");
+  function refresh(){ $("copybox").value = asText(readForm()); }
+  form.addEventListener("input", refresh); form.addEventListener("change", refresh); refresh();
+  function needName(){
+    if ($("name").value.trim()) return false;
+    status.textContent = "Add your name first so the group knows whose answers these are.";
+    status.className = "status err"; $("name").focus(); return true;
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); if (needName()) return;
+    const url = "https://wa.me/?text=" + encodeURIComponent(asText(readForm()));
+    status.textContent = "Opening WhatsApp…"; status.className = "status ok";
+    window.location.href = url;
+  });
+  $("copy").addEventListener("click", async () => {
+    if (needName()) return;
+    const text = asText(readForm()); $("copybox").value = text;
+    try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into the WhatsApp group."; status.className = "status ok"; }
+    catch(e){ const box = $("copybox"); box.closest("details").open = true; box.focus(); box.select();
+      status.textContent = "Selected. Copy it and paste it into the WhatsApp group."; status.className = "status"; }
+  });
+})();
+</script>
+</body>
+</html>
